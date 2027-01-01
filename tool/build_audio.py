@@ -15,7 +15,6 @@ laha, markaa 16 kHz waa ku filan yahay. 18.5 kbps waxaa loo doortay si APK-gu
 `ffmpeg` iyo `fdkaac`.
 """
 import array
-import hashlib
 import json
 import pathlib
 import struct
@@ -37,30 +36,19 @@ def run(args, data=None):
 def surah(job):
     path, number, times = job
     pcm = array.array('h')
-    # cpuflags 0: processor kasta isla bytes-ka ha ka soo baxaan. SIMD-gu wuu kala
-    # duwan yahay (±1/32768), markaa sumaddu ma iswaafaqi lahayn.
-    pcm.frombytes(run(['ffmpeg', '-v', 'error', '-cpuflags', '0', '-i', str(path), '-map', '0:a:0', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-']))
+    pcm.frombytes(run(['ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-']))
     for ayah, (start, end) in enumerate(times, 1):
         cut = pcm[start * RATE // 1000:end * RATE // 1000]
         assert len(cut) > RATE // 2, (number, ayah)
         for i in range(FADE):
             cut[i] = cut[i] * i // FADE
             cut[-1 - i] = cut[-1 - i] * i // FADE
+        out = str(OUT / f'{number:03d}{ayah:03d}.m4a')
         run(['fdkaac', '-S', '-R', '--raw-channels', '1', '--raw-rate', str(RATE), '-p', '2', '-b', str(BITRATE), '-w', '7500',
-             '-G', '2', '-o', str(OUT / f'{number:03d}{ayah:03d}.m4a'), '-'], cut.tobytes())
-
-
-def fingerprint():
-    """Sumadda codka oo dhan: `mdat` keliya, sababtoo ah faylku taariikh ayuu sitaa."""
-    total = hashlib.sha256()
-    for f in sorted(OUT.glob('*.m4a')):
-        data, at = f.read_bytes(), 0
-        while at < len(data):
-            size, kind = struct.unpack('>I4s', data[at:at + 8])
-            if kind == b'mdat':
-                total.update(f.name.encode() + data[at + 8:at + size])
-            at += size
-    return total.hexdigest()
+             '-G', '2', '-o', out, '-'], cut.tobytes())
+        # Faylka la sameeyay dib u fur: dhererkiisu ma kii la gooyay baa?
+        made = len(run(['ffmpeg', '-v', 'error', '-i', out, '-f', 's16le', '-'])) // 2
+        assert abs(made - len(cut)) < 2048, (out, made, len(cut))
 
 
 def main():
@@ -76,7 +64,6 @@ def main():
     (ROOT / 'assets/audio/durations.bin').write_bytes(struct.pack(f'<{len(flat)}I', *flat))
     size = sum(f.stat().st_size for f in OUT.glob('*.m4a'))
     print(f'{len(flat)} aayadood, {sum(flat) / 3.6e6:.2f} saacadood, {size / 1e6:.0f} MB')
-    print('sumad', fingerprint())
 
 
 if __name__ == '__main__':

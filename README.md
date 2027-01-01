@@ -77,7 +77,7 @@ iPhone-ka Mac ayaa lagu dhisaa. Mac la'aan: GitHub > *Actions* > *iPhone* > *Run
 1. App-ka wuxuu ku tijaabiyaa iPhone simulator, codka dhabta ah iyo waqti dhab ah (`integration_test/app_test.dart`).
 2. Wuxuu dhisaa nooca release-ka oo hubiyaa waxa ku jira. Haddii repo-gu *private* yahay `.ipa`-na wuxuu geliyaa *Releases*. Repo furan ma geliyo, sababtoo ah codka oo dhan ayaa ku jira.
 
-Codka marka hore Linux ayaa lagu sameeyaa, waxaana la hubiyaa in uu yahay kii la tijaabiyay (`AUDIO_SHA`).
+Codka marka hore Linux ayaa lagu sameeyaa, kadibna waa la kaydiyaa: mar labaad dib looma sameeyo ilaa script-ka ama xuduuduhu isbeddelaan.
 
 `.ipa`-gaasi **saxiix ma leh**, markaa iPhone dhab ah toos uguma degayo. TestFlight iyo App Store waxay u baahan yihiin akoon Apple Developer. Furayaasha Apple waxaa la geliyaa *GitHub Secrets*, koodhka marnaba ha gelin.
 

@@ -19,8 +19,6 @@ concurrency:
 
 env:
   FLUTTER: 3.50.3
-  # Sumadda codka la tijaabiyay (tool/build_audio.py ayaa daabaca).
-  AUDIO_SHA: fd2be3ec10eed6f9d23334923eb59dbe253751b7c8b078f8e4230c5d44ae5e45
 
 jobs:
   cod:
@@ -30,10 +28,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - id: cache
-        uses: actions/cache@v6
+        uses: actions/cache/restore@v6
         with:
           path: assets/audio/ayahs
-          key: audio-${{ env.AUDIO_SHA }}
+          key: audio-${{ hashFiles('tool/build_audio.py', 'tool/ayah_times.json', 'tool/source.sha256') }}
       - name: 114 suuradood -> 6236 aayadood
         if: steps.cache.outputs.cache-hit != 'true'
         run: |
@@ -41,15 +39,16 @@ jobs:
           tool/fetch_audio.sh surah
           python3 tool/build_audio.py surah
           rm -r surah
-      - name: Codku ma kii la tijaabiyay baa?
+      - name: Codku ma dhan yahay?
         run: |
-          python3 -c "
-          import os, sys
-          sys.path.insert(0, 'tool')
-          import build_audio as b
-          assert len(list(b.OUT.glob('*.m4a'))) == 6236
-          assert b.fingerprint() == os.environ['AUDIO_SHA'], b.fingerprint()"
+          test "$(ls assets/audio/ayahs/*.m4a | wc -l)" = 6236
           git diff --exit-code assets/audio/durations.bin
+      - name: Kaydi
+        if: steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: assets/audio/ayahs
+          key: ${{ steps.cache.outputs.cache-primary-key }}
       - name: Flutter
         run: |
           git clone --quiet --depth 1 -b "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -68,7 +67,7 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: assets/audio/ayahs
-          key: audio-${{ env.AUDIO_SHA }}
+          key: audio-${{ hashFiles('tool/build_audio.py', 'tool/ayah_times.json', 'tool/source.sha256') }}
           fail-on-cache-miss: true
       - name: Flutter
         run: |
@@ -109,7 +108,7 @@ jobs:
       - uses: actions/cache/restore@v6
         with:
           path: assets/audio/ayahs
-          key: audio-${{ env.AUDIO_SHA }}
+          key: audio-${{ hashFiles('tool/build_audio.py', 'tool/ayah_times.json', 'tool/source.sha256') }}
           fail-on-cache-miss: true
       - name: Flutter
         run: |

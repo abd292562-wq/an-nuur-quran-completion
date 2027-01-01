@@ -61,12 +61,19 @@ void main() {
     });
     await waitFor(tester, sounding, 'codku ma bilaabmin');
 
-    // Hakad: meeshu ma socoto.
+    // Hakad: codku wuu joogsadaa. Nidaamku meesha dhabta ah wuxuu soo diraa hakadka
+    // kadib, markaa marka hore ha degto, kadibna 3 s yaanay dhaqaaqin.
     await player().pause();
-    await tester.pump(const Duration(milliseconds: 500));
-    final paused = player().position;
-    await tester.pump(const Duration(seconds: 2));
-    expect((player().position - paused).abs(), lessThan(const Duration(milliseconds: 200)));
+    var at = player().position;
+    final still = Stopwatch()..start();
+    await waitFor(tester, () {
+      if (player().position != at) {
+        at = player().position;
+        still.reset();
+      }
+      return still.elapsed > const Duration(seconds: 3);
+    }, 'hakad kadib codku wuu socdaa', seconds: 20);
+    expect(state().playing, isFalse);
 
     final clock = Stopwatch()..start();
     await player().play();
