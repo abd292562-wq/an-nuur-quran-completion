@@ -86,8 +86,8 @@ jobs:
           xcrun simctl boot "$id"
           xcrun simctl bootstatus "$id" -b
           mkdir -p shots
-          (while sleep 4; do xcrun simctl io "$id" screenshot "shots/$(date +%H%M%S).png" >/dev/null 2>&1; done) &
-          flutter test integration_test/app_test.dart -d "$id"
+          (while sleep 1; do xcrun simctl io "$id" screenshot "shots/$(date +%H%M%S).png" >/dev/null 2>&1; done) &
+          flutter test integration_test/app_test.dart -d "$id" --dart-define=SAWIR=3
       - name: Sawirrada
         if: always()
         uses: actions/upload-artifact@v7
@@ -95,6 +95,13 @@ jobs:
           name: sawirro
           path: shots
           retention-days: 3
+      # Hal sawir oo shaashadaha oo dhan ah, base64, si diiwaanka looga akhriyo.
+      - name: Sawirrada oo isku ururin ah
+        if: always()
+        run: |
+          python3 -m venv "$RUNNER_TEMP/v" && "$RUNNER_TEMP/v/bin/pip" -q install pillow
+          "$RUNNER_TEMP/v/bin/python" tool/contact_sheet.py shots sheet.jpg
+          echo "::group::sheet.jpg"; base64 -i sheet.jpg | fold -w 4000; echo; echo "::endgroup::"
 
   ipa:
     name: Nooca release-ka

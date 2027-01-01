@@ -14,6 +14,8 @@ import 'package:material_ui/material_ui.dart';
 /// (AVPlayer / ExoPlayer), waqti dhab ah:
 ///
 ///     flutter test integration_test/app_test.dart -d QALABKA
+///
+/// `--dart-define=SAWIR=3`: shaashad kasta 3 s ku hay, si sawir looga qaado.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -21,6 +23,13 @@ void main() {
     final clock = Stopwatch()..start();
     while (!done()) {
       if (clock.elapsed.inSeconds > seconds) fail('Waqtigii waa dhaafay: $what');
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+  }
+
+  Future<void> hold(WidgetTester tester) async {
+    final clock = Stopwatch()..start();
+    while (clock.elapsed.inSeconds < const int.fromEnvironment('SAWIR')) {
       await tester.pump(const Duration(milliseconds: 100));
     }
   }
@@ -38,13 +47,17 @@ void main() {
   testWidgets('Casharka oo dhan: dooro, dhageyso, hakad, dhammee', (tester) async {
     final semantics = tester.ensureSemantics();
     await app.main();
+    await see(tester, find.text('Al-Faatiha'));
+    await hold(tester);
     await tap(tester, find.text('Al-Faatiha'));
     for (final ayah in [1, 2]) {
       await tap(tester, find.bySemanticsLabel(RegExp('^${S.ayahLabel(ayah)}(,|\$)')));
     }
+    await hold(tester);
     await tap(tester, find.widgetWithText(FilledButton, S.next));
     await tap(tester, find.bySemanticsLabel('${S.less}: ${S.ayahRepeat}')); // 3 -> 2
     expect(find.text(S.total(4)), findsOneWidget);
+    await hold(tester);
     await tap(tester, find.widgetWithText(FilledButton, S.startListening));
 
     final container = ProviderScope.containerOf(tester.element(find.byType(QuranCompletionApp)), listen: false);
@@ -79,6 +92,7 @@ void main() {
     await player().play();
     await waitFor(tester, () => state().finished, 'casharku ma dhammaan', seconds: 120);
     expect(find.text(S.finishedTitle), findsOneWidget);
+    await hold(tester);
     expect(heard, [0, 1, 2, 3], reason: '1, 1, 2, 2');
     // Codka dhab ahaan ayaa loo dhegaystay, lama boodin (Al-Faatixa 1–2, laba jeer ≈ 23 s).
     // Xad sare ma jiro (120 s mooyee): emulator-ka gaabiya dhismaha fashilin maayo.
@@ -90,6 +104,7 @@ void main() {
     for (final (surah, ayah) in [(2, 282), (10, 50), (16, 107), (21, 112), (28, 76), (37, 152), (114, 6)]) {
       unawaited(player().start(Lesson(surahNumber: surah, start: ayah, end: ayah)));
       await waitFor(tester, () => state().lesson?.surahNumber == surah && sounding(), '$surah:$ayah');
+      await hold(tester);
     }
     await player().close();
     await tester.pump(const Duration(seconds: 1));
