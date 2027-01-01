@@ -9,7 +9,7 @@ Codka Sheekh Maxamuud Khaliil Al-Xusari (Al-Musxaf Al-Murattal) oo dhan app-ka a
 | Qayb | Marxaladaha dukumentiga | Xaalad |
 |---|---|---|
 | **1** | 1 Aasaaska iyo UI, 2 Xulashada casharka, 3 Qaariyiinta iyo metadata | ✅ |
-| **2** | 4 Player iyo repeat, 5 Offline, 6 QA iyo release | ✅ Android. iOS: koodhku waa diyaar, weli lama dhisin (Mac ayay u baahan tahay) |
+| **2** | 4 Player iyo repeat, 5 Offline, 6 QA iyo release | ✅ Android. iOS: waa la dhisay, simulator-kana waa lagu tijaabiyay (1.1.1); saxiixa Apple ayaa ka dhiman |
 
 ## Qaab-dhismeedka
 
