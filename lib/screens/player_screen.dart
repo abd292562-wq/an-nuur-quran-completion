@@ -12,6 +12,7 @@ import '../core/theme/app_theme.dart';
 import '../data/reciters.dart';
 import '../models/lesson.dart';
 import '../player/lesson_timing.dart';
+import '../player/play_sequence.dart';
 import '../player/player_controller.dart';
 import '../widgets/ayah_page.dart';
 import '../widgets/confirm.dart';
@@ -79,13 +80,14 @@ class _Player extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final ayah = ref.watch(playerProvider.select((s) => s.sequence.ayahAt(s.index)));
+    // Casharka waa la xiri karaa iyadoo shaashaddani weli sii baxayso (mini player-ka).
+    final ayah = ref.watch(playerProvider.select((s) => s.hasLesson ? s.sequence.ayahAt(s.index) : lesson.start));
     final problem = ref.watch(playerProvider.select((s) => s.problem));
     final page = AyahPage(surah: lesson.surahNumber, ayah: ayah);
     final controls = Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        if (problem == null) const _Counters() else _ProblemCard(problem: problem),
+        if (problem == null) _Counters(lesson: lesson) else _ProblemCard(problem: problem),
         const SizedBox(height: 14),
         _Timeline(lesson: lesson),
       ],
@@ -211,11 +213,13 @@ class _TopBar extends ConsumerWidget {
 
 /// Labada tiro ee ku celcelinta: jeerka aayadda iyo wareegga casharka.
 class _Counters extends ConsumerWidget {
-  const _Counters();
+  const _Counters({required this.lesson});
+
+  final Lesson lesson;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final (point, lesson) = ref.watch(playerProvider.select((s) => (s.point, s.lesson!)));
+    final point = ref.watch(playerProvider.select((s) => s.hasLesson ? s.point : PlaySequence(lesson).at(0)));
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       spacing: 14,

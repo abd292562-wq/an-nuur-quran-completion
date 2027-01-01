@@ -179,6 +179,28 @@ void main() {
     await tap(tester, button(S.startListening));
   }
 
+  testWidgets('Player-ka ka bax oo isla markiiba mini player-ka xir: shaashadda baxaysa ma jabto', (tester) async {
+    final semantics = tester.ensureSemantics();
+    resetDevice(lesson);
+    await launch(tester);
+    await startLesson(tester);
+    await tap(tester, find.bySemanticsLabel(S.pause));
+    await tap(tester, find.byTooltip(S.closePlayer));
+    await tap(tester, find.byTooltip(S.back));
+    await tap(tester, find.textContaining('Al-Faatiha · Aayadda')); // mini player-ka
+    await tester.tap(find.byTooltip(S.closePlayer));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tap(find.byTooltip(S.closeLesson));
+    for (var i = 0; i < 12; i++) {
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(tester.takeException(), isNull);
+    }
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Al-Faatiha · Aayadda'), findsNothing);
+    semantics.dispose();
+  });
+
   testWidgets('Dhageysi: bilow, tiro, hakad, mini player, dhammaad, cashar cusub', (tester) async {
     final semantics = tester.ensureSemantics();
     resetDevice(lesson);
