@@ -24,6 +24,8 @@ Erey iyo waqti midna lama qiyaasin:
 
 Xuduudaha: `tool/ayah_times.json`. Codka: `tool/build_audio.py`.
 
+Codka uu script-kani sameeyo iyo kan APK-ga 1.1.0 ku jira waa isku xuduud, isku dherer iyo isku tayo, laakiin bytes-ku isku mid ma aha: APK-ga waxaa la sameeyay ka hor intaan script-ka laga dhigin mid kombiyuutar kasta isla natiijada ku bixiya.
+
 Tayadu waxay ku xiran tahay `BITRATE`. 18.5 kbps waxaa loo doortay si APK-gu u yaraado (ka yar 400 MiB). 24 kbps wuu ka fiican yahay (4–6 kHz: 1.35 dB), app-kuse wuxuu noqonayaa 113 MB ka weyn.
 
 ## Hubinta

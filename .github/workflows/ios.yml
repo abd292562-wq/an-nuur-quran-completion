@@ -20,7 +20,7 @@ concurrency:
 env:
   FLUTTER: 3.50.3
   # Sumadda codka la tijaabiyay (tool/build_audio.py ayaa daabaca).
-  AUDIO_SHA: f453268dc5ce80294058a8df2aeb7b99a358acf920c0093ad3ee915ceb5afc68
+  AUDIO_SHA: fd2be3ec10eed6f9d23334923eb59dbe253751b7c8b078f8e4230c5d44ae5e45
 
 jobs:
   cod:

@@ -37,7 +37,9 @@ def run(args, data=None):
 def surah(job):
     path, number, times = job
     pcm = array.array('h')
-    pcm.frombytes(run(['ffmpeg', '-v', 'error', '-i', str(path), '-map', '0:a:0', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-']))
+    # cpuflags 0: processor kasta isla bytes-ka ha ka soo baxaan. SIMD-gu wuu kala
+    # duwan yahay (±1/32768), markaa sumaddu ma iswaafaqi lahayn.
+    pcm.frombytes(run(['ffmpeg', '-v', 'error', '-cpuflags', '0', '-i', str(path), '-map', '0:a:0', '-ac', '1', '-ar', str(RATE), '-f', 's16le', '-']))
     for ayah, (start, end) in enumerate(times, 1):
         cut = pcm[start * RATE // 1000:end * RATE // 1000]
         assert len(cut) > RATE // 2, (number, ayah)
