@@ -1,0 +1,692 @@
+{
+ "sources": [
+  "npm quran-json@3.1.2 (dist/quran.json): name, verses.length",
+  "npm quran-meta@7.1.0 (hafs): getAyahCountInSurah"
+ ],
+ "surahs": [
+  {
+   "n": 1,
+   "name": "الفاتحة",
+   "quranJson": 7,
+   "quranMeta": 7
+  },
+  {
+   "n": 2,
+   "name": "البقرة",
+   "quranJson": 286,
+   "quranMeta": 286
+  },
+  {
+   "n": 3,
+   "name": "آل عمران",
+   "quranJson": 200,
+   "quranMeta": 200
+  },
+  {
+   "n": 4,
+   "name": "النساء",
+   "quranJson": 176,
+   "quranMeta": 176
+  },
+  {
+   "n": 5,
+   "name": "المائدة",
+   "quranJson": 120,
+   "quranMeta": 120
+  },
+  {
+   "n": 6,
+   "name": "الأنعام",
+   "quranJson": 165,
+   "quranMeta": 165
+  },
+  {
+   "n": 7,
+   "name": "الأعراف",
+   "quranJson": 206,
+   "quranMeta": 206
+  },
+  {
+   "n": 8,
+   "name": "الأنفال",
+   "quranJson": 75,
+   "quranMeta": 75
+  },
+  {
+   "n": 9,
+   "name": "التوبة",
+   "quranJson": 129,
+   "quranMeta": 129
+  },
+  {
+   "n": 10,
+   "name": "يونس",
+   "quranJson": 109,
+   "quranMeta": 109
+  },
+  {
+   "n": 11,
+   "name": "هود",
+   "quranJson": 123,
+   "quranMeta": 123
+  },
+  {
+   "n": 12,
+   "name": "يوسف",
+   "quranJson": 111,
+   "quranMeta": 111
+  },
+  {
+   "n": 13,
+   "name": "الرعد",
+   "quranJson": 43,
+   "quranMeta": 43
+  },
+  {
+   "n": 14,
+   "name": "ابراهيم",
+   "quranJson": 52,
+   "quranMeta": 52
+  },
+  {
+   "n": 15,
+   "name": "الحجر",
+   "quranJson": 99,
+   "quranMeta": 99
+  },
+  {
+   "n": 16,
+   "name": "النحل",
+   "quranJson": 128,
+   "quranMeta": 128
+  },
+  {
+   "n": 17,
+   "name": "الإسراء",
+   "quranJson": 111,
+   "quranMeta": 111
+  },
+  {
+   "n": 18,
+   "name": "الكهف",
+   "quranJson": 110,
+   "quranMeta": 110
+  },
+  {
+   "n": 19,
+   "name": "مريم",
+   "quranJson": 98,
+   "quranMeta": 98
+  },
+  {
+   "n": 20,
+   "name": "طه",
+   "quranJson": 135,
+   "quranMeta": 135
+  },
+  {
+   "n": 21,
+   "name": "الأنبياء",
+   "quranJson": 112,
+   "quranMeta": 112
+  },
+  {
+   "n": 22,
+   "name": "الحج",
+   "quranJson": 78,
+   "quranMeta": 78
+  },
+  {
+   "n": 23,
+   "name": "المؤمنون",
+   "quranJson": 118,
+   "quranMeta": 118
+  },
+  {
+   "n": 24,
+   "name": "النور",
+   "quranJson": 64,
+   "quranMeta": 64
+  },
+  {
+   "n": 25,
+   "name": "الفرقان",
+   "quranJson": 77,
+   "quranMeta": 77
+  },
+  {
+   "n": 26,
+   "name": "الشعراء",
+   "quranJson": 227,
+   "quranMeta": 227
+  },
+  {
+   "n": 27,
+   "name": "النمل",
+   "quranJson": 93,
+   "quranMeta": 93
+  },
+  {
+   "n": 28,
+   "name": "القصص",
+   "quranJson": 88,
+   "quranMeta": 88
+  },
+  {
+   "n": 29,
+   "name": "العنكبوت",
+   "quranJson": 69,
+   "quranMeta": 69
+  },
+  {
+   "n": 30,
+   "name": "الروم",
+   "quranJson": 60,
+   "quranMeta": 60
+  },
+  {
+   "n": 31,
+   "name": "لقمان",
+   "quranJson": 34,
+   "quranMeta": 34
+  },
+  {
+   "n": 32,
+   "name": "السجدة",
+   "quranJson": 30,
+   "quranMeta": 30
+  },
+  {
+   "n": 33,
+   "name": "الأحزاب",
+   "quranJson": 73,
+   "quranMeta": 73
+  },
+  {
+   "n": 34,
+   "name": "سبإ",
+   "quranJson": 54,
+   "quranMeta": 54
+  },
+  {
+   "n": 35,
+   "name": "فاطر",
+   "quranJson": 45,
+   "quranMeta": 45
+  },
+  {
+   "n": 36,
+   "name": "يس",
+   "quranJson": 83,
+   "quranMeta": 83
+  },
+  {
+   "n": 37,
+   "name": "الصافات",
+   "quranJson": 182,
+   "quranMeta": 182
+  },
+  {
+   "n": 38,
+   "name": "ص",
+   "quranJson": 88,
+   "quranMeta": 88
+  },
+  {
+   "n": 39,
+   "name": "الزمر",
+   "quranJson": 75,
+   "quranMeta": 75
+  },
+  {
+   "n": 40,
+   "name": "غافر",
+   "quranJson": 85,
+   "quranMeta": 85
+  },
+  {
+   "n": 41,
+   "name": "فصلت",
+   "quranJson": 54,
+   "quranMeta": 54
+  },
+  {
+   "n": 42,
+   "name": "الشورى",
+   "quranJson": 53,
+   "quranMeta": 53
+  },
+  {
+   "n": 43,
+   "name": "الزخرف",
+   "quranJson": 89,
+   "quranMeta": 89
+  },
+  {
+   "n": 44,
+   "name": "الدخان",
+   "quranJson": 59,
+   "quranMeta": 59
+  },
+  {
+   "n": 45,
+   "name": "الجاثية",
+   "quranJson": 37,
+   "quranMeta": 37
+  },
+  {
+   "n": 46,
+   "name": "الأحقاف",
+   "quranJson": 35,
+   "quranMeta": 35
+  },
+  {
+   "n": 47,
+   "name": "محمد",
+   "quranJson": 38,
+   "quranMeta": 38
+  },
+  {
+   "n": 48,
+   "name": "الفتح",
+   "quranJson": 29,
+   "quranMeta": 29
+  },
+  {
+   "n": 49,
+   "name": "الحجرات",
+   "quranJson": 18,
+   "quranMeta": 18
+  },
+  {
+   "n": 50,
+   "name": "ق",
+   "quranJson": 45,
+   "quranMeta": 45
+  },
+  {
+   "n": 51,
+   "name": "الذاريات",
+   "quranJson": 60,
+   "quranMeta": 60
+  },
+  {
+   "n": 52,
+   "name": "الطور",
+   "quranJson": 49,
+   "quranMeta": 49
+  },
+  {
+   "n": 53,
+   "name": "النجم",
+   "quranJson": 62,
+   "quranMeta": 62
+  },
+  {
+   "n": 54,
+   "name": "القمر",
+   "quranJson": 55,
+   "quranMeta": 55
+  },
+  {
+   "n": 55,
+   "name": "الرحمن",
+   "quranJson": 78,
+   "quranMeta": 78
+  },
+  {
+   "n": 56,
+   "name": "الواقعة",
+   "quranJson": 96,
+   "quranMeta": 96
+  },
+  {
+   "n": 57,
+   "name": "الحديد",
+   "quranJson": 29,
+   "quranMeta": 29
+  },
+  {
+   "n": 58,
+   "name": "المجادلة",
+   "quranJson": 22,
+   "quranMeta": 22
+  },
+  {
+   "n": 59,
+   "name": "الحشر",
+   "quranJson": 24,
+   "quranMeta": 24
+  },
+  {
+   "n": 60,
+   "name": "الممتحنة",
+   "quranJson": 13,
+   "quranMeta": 13
+  },
+  {
+   "n": 61,
+   "name": "الصف",
+   "quranJson": 14,
+   "quranMeta": 14
+  },
+  {
+   "n": 62,
+   "name": "الجمعة",
+   "quranJson": 11,
+   "quranMeta": 11
+  },
+  {
+   "n": 63,
+   "name": "المنافقون",
+   "quranJson": 11,
+   "quranMeta": 11
+  },
+  {
+   "n": 64,
+   "name": "التغابن",
+   "quranJson": 18,
+   "quranMeta": 18
+  },
+  {
+   "n": 65,
+   "name": "الطلاق",
+   "quranJson": 12,
+   "quranMeta": 12
+  },
+  {
+   "n": 66,
+   "name": "التحريم",
+   "quranJson": 12,
+   "quranMeta": 12
+  },
+  {
+   "n": 67,
+   "name": "الملك",
+   "quranJson": 30,
+   "quranMeta": 30
+  },
+  {
+   "n": 68,
+   "name": "القلم",
+   "quranJson": 52,
+   "quranMeta": 52
+  },
+  {
+   "n": 69,
+   "name": "الحاقة",
+   "quranJson": 52,
+   "quranMeta": 52
+  },
+  {
+   "n": 70,
+   "name": "المعارج",
+   "quranJson": 44,
+   "quranMeta": 44
+  },
+  {
+   "n": 71,
+   "name": "نوح",
+   "quranJson": 28,
+   "quranMeta": 28
+  },
+  {
+   "n": 72,
+   "name": "الجن",
+   "quranJson": 28,
+   "quranMeta": 28
+  },
+  {
+   "n": 73,
+   "name": "المزمل",
+   "quranJson": 20,
+   "quranMeta": 20
+  },
+  {
+   "n": 74,
+   "name": "المدثر",
+   "quranJson": 56,
+   "quranMeta": 56
+  },
+  {
+   "n": 75,
+   "name": "القيامة",
+   "quranJson": 40,
+   "quranMeta": 40
+  },
+  {
+   "n": 76,
+   "name": "الانسان",
+   "quranJson": 31,
+   "quranMeta": 31
+  },
+  {
+   "n": 77,
+   "name": "المرسلات",
+   "quranJson": 50,
+   "quranMeta": 50
+  },
+  {
+   "n": 78,
+   "name": "النبإ",
+   "quranJson": 40,
+   "quranMeta": 40
+  },
+  {
+   "n": 79,
+   "name": "النازعات",
+   "quranJson": 46,
+   "quranMeta": 46
+  },
+  {
+   "n": 80,
+   "name": "عبس",
+   "quranJson": 42,
+   "quranMeta": 42
+  },
+  {
+   "n": 81,
+   "name": "التكوير",
+   "quranJson": 29,
+   "quranMeta": 29
+  },
+  {
+   "n": 82,
+   "name": "الإنفطار",
+   "quranJson": 19,
+   "quranMeta": 19
+  },
+  {
+   "n": 83,
+   "name": "المطففين",
+   "quranJson": 36,
+   "quranMeta": 36
+  },
+  {
+   "n": 84,
+   "name": "الإنشقاق",
+   "quranJson": 25,
+   "quranMeta": 25
+  },
+  {
+   "n": 85,
+   "name": "البروج",
+   "quranJson": 22,
+   "quranMeta": 22
+  },
+  {
+   "n": 86,
+   "name": "الطارق",
+   "quranJson": 17,
+   "quranMeta": 17
+  },
+  {
+   "n": 87,
+   "name": "الأعلى",
+   "quranJson": 19,
+   "quranMeta": 19
+  },
+  {
+   "n": 88,
+   "name": "الغاشية",
+   "quranJson": 26,
+   "quranMeta": 26
+  },
+  {
+   "n": 89,
+   "name": "الفجر",
+   "quranJson": 30,
+   "quranMeta": 30
+  },
+  {
+   "n": 90,
+   "name": "البلد",
+   "quranJson": 20,
+   "quranMeta": 20
+  },
+  {
+   "n": 91,
+   "name": "الشمس",
+   "quranJson": 15,
+   "quranMeta": 15
+  },
+  {
+   "n": 92,
+   "name": "الليل",
+   "quranJson": 21,
+   "quranMeta": 21
+  },
+  {
+   "n": 93,
+   "name": "الضحى",
+   "quranJson": 11,
+   "quranMeta": 11
+  },
+  {
+   "n": 94,
+   "name": "الشرح",
+   "quranJson": 8,
+   "quranMeta": 8
+  },
+  {
+   "n": 95,
+   "name": "التين",
+   "quranJson": 8,
+   "quranMeta": 8
+  },
+  {
+   "n": 96,
+   "name": "العلق",
+   "quranJson": 19,
+   "quranMeta": 19
+  },
+  {
+   "n": 97,
+   "name": "القدر",
+   "quranJson": 5,
+   "quranMeta": 5
+  },
+  {
+   "n": 98,
+   "name": "البينة",
+   "quranJson": 8,
+   "quranMeta": 8
+  },
+  {
+   "n": 99,
+   "name": "الزلزلة",
+   "quranJson": 8,
+   "quranMeta": 8
+  },
+  {
+   "n": 100,
+   "name": "العاديات",
+   "quranJson": 11,
+   "quranMeta": 11
+  },
+  {
+   "n": 101,
+   "name": "القارعة",
+   "quranJson": 11,
+   "quranMeta": 11
+  },
+  {
+   "n": 102,
+   "name": "التكاثر",
+   "quranJson": 8,
+   "quranMeta": 8
+  },
+  {
+   "n": 103,
+   "name": "العصر",
+   "quranJson": 3,
+   "quranMeta": 3
+  },
+  {
+   "n": 104,
+   "name": "الهمزة",
+   "quranJson": 9,
+   "quranMeta": 9
+  },
+  {
+   "n": 105,
+   "name": "الفيل",
+   "quranJson": 5,
+   "quranMeta": 5
+  },
+  {
+   "n": 106,
+   "name": "قريش",
+   "quranJson": 4,
+   "quranMeta": 4
+  },
+  {
+   "n": 107,
+   "name": "الماعون",
+   "quranJson": 7,
+   "quranMeta": 7
+  },
+  {
+   "n": 108,
+   "name": "الكوثر",
+   "quranJson": 3,
+   "quranMeta": 3
+  },
+  {
+   "n": 109,
+   "name": "الكافرون",
+   "quranJson": 6,
+   "quranMeta": 6
+  },
+  {
+   "n": 110,
+   "name": "النصر",
+   "quranJson": 3,
+   "quranMeta": 3
+  },
+  {
+   "n": 111,
+   "name": "المسد",
+   "quranJson": 5,
+   "quranMeta": 5
+  },
+  {
+   "n": 112,
+   "name": "الإخلاص",
+   "quranJson": 4,
+   "quranMeta": 4
+  },
+  {
+   "n": 113,
+   "name": "الفلق",
+   "quranJson": 5,
+   "quranMeta": 5
+  },
+  {
+   "n": 114,
+   "name": "الناس",
+   "quranJson": 6,
+   "quranMeta": 6
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+name: an_nuur_quran
+description: "An-Nuur Quran Completion App: dhageysi iyo ku celcelin Qur'aan, login la'aan."
+publish_to: 'none'
+version: 1.1.0+3
+
+environment:
+  sdk: ^3.14.3
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  material_ui: ^1.1.0
+  cupertino_ui: ^1.1.8
+  flutter_riverpod: ^3.5.0
+  shared_preferences: ^2.5.6
+  just_audio: ^0.10.6
+  audio_service: ^0.18.19
+  audio_session: ^0.2.4
+  path_provider: ^2.1.7
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/quran/hafs.txt
+    - assets/audio/durations.bin
+    - assets/audio/ayahs/
+    - assets/licenses/
+  fonts:
+    # Farta guud (OFL: assets/licenses/Figtree-OFL.txt).
+    - family: Figtree
+      fonts:
+        - asset: assets/fonts/Figtree-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Figtree-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Figtree-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Figtree-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Figtree-ExtraBold.ttf
+          weight: 800
+    # Magacyada suuradaha iyo culimada (OFL: assets/licenses/Amiri-OFL.txt).
+    - family: Amiri
+      fonts:
+        - asset: assets/fonts/Amiri-Regular.ttf
+        - asset: assets/fonts/Amiri-Bold.ttf
+          weight: 700
+    # Qoraalka Qur'aanka: farta rasmiga ah ee Mujamma'a Boqor Fahad (bilaash,
+    # lama beddeli karo lamana iibin karo; assets/licenses/KFGQPC-UthmanicHafs.txt).
+    - family: UthmanicHafs
+      fonts:
+        - asset: assets/fonts/UthmanicHafs.ttf

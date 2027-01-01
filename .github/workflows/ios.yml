@@ -1,0 +1,137 @@
+# App-ka iPhone-ka: codka samee, iPhone simulator ku tijaabi, nooca release-ka dhis.
+#
+# .ipa-gu saxiix ma leh: App Store, TestFlight ama iPhone dhab ah waxay u baahan
+# yihiin akoon Apple Developer. Gacan: Actions > iPhone > Run workflow.
+name: iPhone
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths-ignore: ['**.md', 'docs/**', 'android/**']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios
+  cancel-in-progress: true
+
+env:
+  FLUTTER: 3.50.3
+  # Sumadda codka la tijaabiyay (tool/build_audio.py ayaa daabaca).
+  AUDIO_SHA: f453268dc5ce80294058a8df2aeb7b99a358acf920c0093ad3ee915ceb5afc68
+
+jobs:
+  cod:
+    name: Codka iyo tijaabooyinka
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - id: cache
+        uses: actions/cache@v6
+        with:
+          path: assets/audio/ayahs
+          key: audio-${{ env.AUDIO_SHA }}
+      - name: 114 suuradood -> 6236 aayadood
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq ffmpeg fdkaac
+          tool/fetch_audio.sh surah
+          python3 tool/build_audio.py surah
+          rm -r surah
+      - name: Codku ma kii la tijaabiyay baa?
+        run: |
+          python3 -c "
+          import os, sys
+          sys.path.insert(0, 'tool')
+          import build_audio as b
+          assert len(list(b.OUT.glob('*.m4a'))) == 6236
+          assert b.fingerprint() == os.environ['AUDIO_SHA'], b.fingerprint()"
+          git diff --exit-code assets/audio/durations.bin
+      - name: Flutter
+        run: |
+          git clone --quiet --depth 1 -b "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter analyze
+      - run: flutter test
+
+  simulator:
+    name: Tijaabada iPhone simulator
+    needs: cod
+    runs-on: macos-26
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: assets/audio/ayahs
+          key: audio-${{ env.AUDIO_SHA }}
+          fail-on-cache-miss: true
+      - name: Flutter
+        run: |
+          git clone --quiet --depth 1 -b "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - name: Casharka oo dhan, codka dhabta ah
+        run: |
+          id=$(xcrun simctl list devices available -j | python3 -c "
+          import json, sys
+          d = json.load(sys.stdin)['devices']
+          phones = [(r, x['udid'], x['name']) for r, v in d.items() if 'iOS' in r for x in v if x['name'].startswith('iPhone') and 'Pro' in x['name']]
+          r, u, n = sorted(phones)[-1]
+          print(n, r, file=sys.stderr)
+          print(u)")
+          xcrun simctl boot "$id"
+          xcrun simctl bootstatus "$id" -b
+          mkdir -p shots
+          (while sleep 4; do xcrun simctl io "$id" screenshot "shots/$(date +%H%M%S).png" >/dev/null 2>&1; done) &
+          flutter test integration_test/app_test.dart -d "$id"
+      - name: Sawirrada
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: sawirro
+          path: shots
+          retention-days: 3
+
+  ipa:
+    name: Nooca release-ka
+    needs: cod
+    runs-on: macos-26
+    timeout-minutes: 45
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache/restore@v6
+        with:
+          path: assets/audio/ayahs
+          key: audio-${{ env.AUDIO_SHA }}
+          fail-on-cache-miss: true
+      - name: Flutter
+        run: |
+          git clone --quiet --depth 1 -b "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - run: flutter pub get --enforce-lockfile
+      - run: flutter build ios --release --no-codesign
+      - name: .ipa samee oo hubi
+        run: |
+          app=build/ios/iphoneos/Runner.app
+          test "$(find "$app" -path '*audio/ayahs/*.m4a' | wc -l | tr -d ' ')" = 6236
+          plutil -p "$app/Info.plist" | grep -E 'CFBundleIdentifier|ShortVersion|MinimumOSVersion|DTSDKName|=> "audio"'
+          lipo -info "$app/Runner"
+          mkdir Payload && cp -R "$app" Payload/
+          zip -qry An-Nuur-Quran-iPhone-unsigned.ipa Payload
+          ls -l ./*.ipa
+      # Repo furan: .ipa-ga lama faafiyo, codka oo dhan ayaa ku jira.
+      - name: Releases geli (repo private ah oo keliya)
+        if: github.event.repository.private
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          v="ios-$(grep '^version:' pubspec.yaml | cut -d' ' -f2 | tr '+' '-')-$GITHUB_RUN_NUMBER"
+          gh release create "$v" ./*.ipa --prerelease --target "$GITHUB_SHA" \
+            --title "iPhone $v" --notes "Saxiix ma leh: eeg README (iPhone)."

@@ -1,1 +1,92 @@
-# an-nuur-quran-completion
+# An-Nuur Quran Completion
+
+App dhageysi iyo ku celcelin Qur'aan ah (Flutter, Android iyo iOS), Af-Soomaali, login la'aan.
+
+Codka Sheekh Maxamuud Khaliil Al-Xusari (Al-Musxaf Al-Murattal) oo dhan app-ka ayuu ku dhex jiraa: 114 suuradood, 6236 aayadood, 42.5 saacadood. Internet looma baahna.
+
+## Shaqada: 2 qaybood
+
+| Qayb | Marxaladaha dukumentiga | Xaalad |
+|---|---|---|
+| **1** | 1 Aasaaska iyo UI, 2 Xulashada casharka, 3 Qaariyiinta iyo metadata | ✅ |
+| **2** | 4 Player iyo repeat, 5 Offline, 6 QA iyo release | ✅ Android. iOS: koodhku waa diyaar, weli lama dhisin (Mac ayay u baahan tahay) |
+
+## Qaab-dhismeedka
+
+```
+lib/
+  core/      theme (midabbada, farta), qoraalka Soomaaliga (l10n/strings.dart), laysinnada
+  data/      114-ka suuradood, qaariga (Al-Xusari), qoraalka Qur'aanka
+  models/    Surah, AyahAudio, Lesson, AyahRange
+  audio/     AyahCatalog (dhererka aayadaha), AudioFiles (codka app-ka ka soo bixi)
+  player/    PlaySequence (xeerka ku celcelinta), PlayerController, AudioEngine, ogeysiiska nidaamka
+  state/     casharka, meesha dhageysigu marayo
+  screens/   home, ayah, repeat, player
+  widgets/   qaybaha la wadaago
+assets/      codka (audio/ayahs, 373 MB), dhererkiisa, qoraalka iyo farta Qur'aanka, laysinnada
+tool/        build_audio.py: 114 suuradood -> 6236 aayadood (ayah_times.json)
+brand/       astaanta (SVG) iyo icon.mjs oo dhammaan cabbirrada sameeya
+docs/        xaqiijinta xogta iyo codka, sawirrada
+```
+
+### Sida dhageysigu u shaqeeyo
+
+- **Tirinta:** `PlaySequence` waa liis dhageysi ah (0, 1, 2 ...). Jeerka, aayadda iyo wareegga lambarkaas oo keliya ayaa laga xisaabiyaa, markaa hakad ama buffering tirada ma khaldi karaan.
+- **Codka:** aayad kasta waa fayl `assets/audio/ayahs/SSSAAA.m4a` ah. Android asset-ku fayl ma aha, markaa aayadda la dhageysanayo iyo 5-ta xigta waxaa loo koobiyeeyaa kayd ku meelgaar ah (ugu badnaan 100 MB), halkaas ayaana laga ciyaaraa. 100 jeer oo la dhageysto hal koobi ayaa ku filan.
+- **Cusboonaysiinta 1.0.x:** faylashii hore ee la soo dejiyay way tirtirmaan (`state/old_version.dart`); casharkii u dambeeyay wuu hadhaa.
+- **Kaydinta:** SharedPreferences (casharka, meesha la marayo). Dukumentigu SQLite/Hive ayuu soo jeediyay; xogtani waa yar tahay oo raadin uma baahna.
+
+## Orodsiinta
+
+Flutter 3.50.3.
+
+```bash
+flutter pub get
+```
+
+```bash
+flutter test
+```
+
+```bash
+flutter build apk --release
+```
+
+## Codka dib u samee
+
+Codku git kuma jiro (373 MB, oo repo-gu waa furan yahay). App-ku isaga la'aantiis ma dhismo, markaa marka hore samee. `ffmpeg` iyo `fdkaac` ayuu u baahan yahay, iyo 2.4 GB oo la soo dejiyo.
+
+```bash
+tool/fetch_audio.sh surah
+```
+
+```bash
+python3 tool/build_audio.py surah
+```
+
+Amarka hore wuxuu hubiyaa in faylasha websiteku ay yihiin kuwii la kala gooyay (`tool/source.sha256`).
+
+`tool/ayah_times.json` waxay u shaqaysaa faylasha <https://surahquran.com/mp3/Al-Hussary/> oo keliya. Duubis kale xuduudo cusub ayay u baahan tahay: eeg `docs/XAQIIJINTA_CODKA.md`.
+
+Haddii codka la beddelo app hore loo rakibay, `ayahs` ee `lib/main.dart` magac cusub sii, si koobiyadii hore aan loo isticmaalin.
+
+## iPhone
+
+iPhone-ka Mac ayaa lagu dhisaa. Mac la'aan: GitHub > *Actions* > *iPhone* > *Run workflow* (`.github/workflows/ios.yml`). Wuxuu sameeyaa laba shay:
+
+1. App-ka wuxuu ku tijaabiyaa iPhone simulator, codka dhabta ah iyo waqti dhab ah (`integration_test/app_test.dart`).
+2. Wuxuu dhisaa nooca release-ka oo hubiyaa waxa ku jira. Haddii repo-gu *private* yahay `.ipa`-na wuxuu geliyaa *Releases*. Repo furan ma geliyo, sababtoo ah codka oo dhan ayaa ku jira.
+
+Codka marka hore Linux ayaa lagu sameeyaa, waxaana la hubiyaa in uu yahay kii la tijaabiyay (`AUDIO_SHA`).
+
+`.ipa`-gaasi **saxiix ma leh**, markaa iPhone dhab ah toos uguma degayo. TestFlight iyo App Store waxay u baahan yihiin akoon Apple Developer. Furayaasha Apple waxaa la geliyaa *GitHub Secrets*, koodhka marnaba ha gelin.
+
+## Dukaannada
+
+App-ku waa ku dhawaad 410 MB. APK-ga tooska ah wuu u shaqeeyaa. Google Play waxay u baahan tahay in codka la geliyo *Play Asset Delivery* (install-time), sababtoo ah qaybta aasaasiga ah waxaa loo oggol yahay 200 MB. App Store cabbirkan waa aqbalaa (xadku waa 4 GB).
+
+## Saxiixa
+
+Furaha ha beddelin inta tijaabadu socoto: APK cusub kii hore ma dul degi doono.
+
+`android/test-signing.keystore` waa fure tijaabo oo keliya, si APK-yada tijaabada ahi isugu dul degaan. Git kuma jiro: qofkii haystaa wuxuu samayn karaa APK kan dul dega. Nuqulka zip-ka ah ayuu ku jiraa. Play Store: samee fure gaar ah oo ku qor `android/key.properties` (git kuma jiro).

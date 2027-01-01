@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Magac ahaan ayaa Dart looga yeedhaa, markaa R8 ha tirtirin. -->
+<resources xmlns:tools="http://schemas.android.com/tools"
+    tools:keep="@drawable/ic_stat_annuur,@drawable/audio_service_*" />

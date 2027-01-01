@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Xiddigta An-Nuur ee ogeysiiska: caddaan oo keliya, nidaamka ayaa midabeeya. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M12.00,1.40 L15.10,4.50 L19.50,4.50 L19.50,8.90 L22.60,12.00 L19.50,15.10 L19.50,19.50 L15.10,19.50 L12.00,22.60 L8.90,19.50 L4.50,19.50 L4.50,15.10 L1.40,12.00 L4.50,8.90 L4.50,4.50 L8.90,4.50 z"/>
+</vector>
