@@ -1,11 +1,16 @@
 # App-ka iPhone-ka: codka samee, iPhone simulator ku tijaabi, nooca release-ka dhis.
 #
-# .ipa-gu saxiix ma leh: App Store, TestFlight ama iPhone dhab ah waxay u baahan
-# yihiin akoon Apple Developer. Gacan: Actions > iPhone > Run workflow.
+# Gacan: Actions > iPhone > Run workflow. Haddii "TestFlight" la calaamadiyo,
+# app-ka waa la saxiixaa oo Apple ayaa loo diraa: eeg docs/TESTFLIGHT.md.
 name: iPhone
 
 on:
   workflow_dispatch:
+    inputs:
+      testflight:
+        description: TestFlight u dir (furayaasha Apple ayuu u baahan yahay)
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths-ignore: ['**.md', 'docs/**', 'android/**']
@@ -14,19 +19,30 @@ permissions:
   contents: read
 
 concurrency:
-  group: ios
+  group: ios-${{ github.event_name }}
   cancel-in-progress: true
 
 env:
   FLUTTER: 3.50.3
+  BUNDLE_ID: com.annuuronline.anNuurQuran
 
 jobs:
   cod:
     name: Codka iyo tijaabooyinka
     runs-on: ubuntu-24.04
     timeout-minutes: 60
+    outputs:
+      team: ${{ steps.apple.outputs.team }}
     steps:
       - uses: actions/checkout@v7
+      - id: apple
+        name: Furayaasha Apple hubi
+        if: inputs.testflight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: python3 tool/apple_check.py "$BUNDLE_ID"
       - id: cache
         uses: actions/cache/restore@v6
         with:
@@ -122,12 +138,14 @@ jobs:
           git clone --quiet --depth 1 -b "$FLUTTER" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - run: flutter pub get --enforce-lockfile
-      - run: flutter build ios --release --no-codesign
+      # Lambarka dhismuhu mar kasta waa cusub yahay: TestFlight mid hore ma aqbasho.
+      - run: flutter build ipa --release --no-codesign --build-number="$GITHUB_RUN_NUMBER"
       - name: .ipa samee oo hubi
         run: |
-          app=build/ios/iphoneos/Runner.app
+          app=build/ios/archive/Runner.xcarchive/Products/Applications/Runner.app
+          test "$(plutil -extract CFBundleIdentifier raw "$app/Info.plist")" = "$BUNDLE_ID"
           test "$(find "$app" -path '*audio/ayahs/*.m4a' | wc -l | tr -d ' ')" = 6236
-          plutil -p "$app/Info.plist" | grep -E 'CFBundleIdentifier|ShortVersion|MinimumOSVersion|DTSDKName|=> "audio"'
+          plutil -p "$app/Info.plist" | grep -E 'CFBundleIdentifier|CFBundleVersion|ShortVersion|MinimumOSVersion|DTSDKName|=> "audio"'
           lipo -info "$app/Runner"
           mkdir Payload && cp -R "$app" Payload/
           zip -qry An-Nuur-Quran-iPhone-unsigned.ipa Payload
@@ -141,3 +159,37 @@ jobs:
           v="ios-$(grep '^version:' pubspec.yaml | cut -d' ' -f2 | tr '+' '-')-$GITHUB_RUN_NUMBER"
           gh release create "$v" ./*.ipa --prerelease --target "$GITHUB_SHA" \
             --title "iPhone $v" --notes "Saxiix ma leh: eeg README (iPhone)."
+      # Shahaadada iyo profile-ka Apple ayaa haysa (cloud signing): halkan fure
+      # saxiix ah laguma kaydiyo. Diiwaanka repo-ga furan waa la arki karaa, markaa
+      # waxa xcodebuild qoro (magaca akoonka ayaa ku jira) lama daabaco.
+      - name: Saxiix oo TestFlight u dir
+        if: inputs.testflight
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+          TEAM_ID: ${{ needs.cod.outputs.team }}
+        run: |
+          key="$RUNNER_TEMP/asc.p8"; log="$RUNNER_TEMP/export.log"; options="$RUNNER_TEMP/export.plist"
+          trap 'rm -f "$key"' EXIT
+          (umask 077; printf '%s\n' "$ASC_KEY_P8" | tr -d '\r' > "$key")
+          cat > "$options" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>method</key><string>app-store-connect</string>
+            <key>destination</key><string>upload</string>
+            <key>signingStyle</key><string>automatic</string>
+            <key>teamID</key><string>$TEAM_ID</string>
+            <key>manageAppVersionAndBuildNumber</key><false/>
+          </dict></plist>
+          PLIST
+          if xcodebuild -exportArchive -archivePath build/ios/archive/Runner.xcarchive \
+              -exportOptionsPlist "$options" -exportPath "$RUNNER_TEMP/export" -allowProvisioningUpdates \
+              -authenticationKeyPath "$key" -authenticationKeyID "$(tr -d '[:space:]' <<< "$ASC_KEY_ID")" \
+              -authenticationKeyIssuerID "$(tr -d '[:space:]' <<< "$ASC_ISSUER_ID")" > "$log" 2>&1; then
+            echo "::notice::App-ka Apple ayaa la gaarsiiyay. TestFlight wuxuu ka soo muuqanayaa marka Apple hubiso."
+          else
+            grep -iE 'error|denied|invalid|permission' "$log" | sed -E 's/"[^"]*\([A-Z0-9]{10}\)"/"…"/g; s/[[:alnum:]._-]+@[[:alnum:].-]+/…/g; s/(Distribution|Development): [^(]*/\1: … /g' | sort -u | head -20
+            exit 1
+          fi

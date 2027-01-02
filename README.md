@@ -79,7 +79,7 @@ iPhone-ka Mac ayaa lagu dhisaa. Mac la'aan: GitHub > *Actions* > *iPhone* > *Run
 
 Codka marka hore Linux ayaa lagu sameeyaa, kadibna waa la kaydiyaa: mar labaad dib looma sameeyo ilaa script-ka ama xuduuduhu isbeddelaan.
 
-`.ipa`-gaasi **saxiix ma leh**, markaa iPhone dhab ah toos uguma degayo. TestFlight iyo App Store waxay u baahan yihiin akoon Apple Developer. Furayaasha Apple waxaa la geliyaa *GitHub Secrets*, koodhka marnaba ha gelin.
+`.ipa`-gaasi **saxiix ma leh**, markaa iPhone dhab ah toos uguma degayo. iPhone-nada dhabta ah waxaa lagu gaadhaa TestFlight: [docs/TESTFLIGHT.md](docs/TESTFLIGHT.md). Furayaasha Apple waxaa la geliyaa *GitHub Secrets*, koodhka marnaba ha gelin.
 
 ## Dukaannada
 
