@@ -6,6 +6,7 @@ import 'package:an_nuur_quran/data/reciters.dart';
 import 'package:an_nuur_quran/data/surahs.dart';
 import 'package:an_nuur_quran/models/ayah_audio.dart';
 import 'package:an_nuur_quran/models/lesson.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -80,7 +81,14 @@ void main() {
     test('T14: aayad kasta waxay leedahay fayl app-ka ku jira iyo dherer dhab ah', () async {
       TestWidgetsFlutterBinding.ensureInitialized();
       final catalog = await AyahCatalog.load();
-      expect(catalog.audio(2, 255).asset, 'assets/audio/ayahs/002255.m4a');
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      for (final (platform, name) in [(TargetPlatform.android, '002255.ogg'), (TargetPlatform.iOS, '002255.m4a')]) {
+        debugDefaultTargetPlatformOverride = platform;
+        expect(catalog.audio(2, 255).asset, 'assets/audio/ayahs/$name');
+      }
+      // Galku wuxuu hayaa codka hal nooc: kii `tool/build_audio.py` loo weydiiyay.
+      final iphone = File('assets/audio/ayahs/001001.m4a').existsSync();
+      debugDefaultTargetPlatformOverride = iphone ? TargetPlatform.iOS : TargetPlatform.android;
       final shipped = (await AssetManifest.loadFromAssetBundle(rootBundle)).listAssets().toSet();
       final all = <AyahAudio>[for (final s in surahs) ...catalog.range(s.number, 1, s.ayahs)];
       expect(all.length, 6236);
@@ -88,7 +96,7 @@ void main() {
       expect(shipped.where((a) => a.startsWith('assets/audio/ayahs/')).length, 6236, reason: 'wax dheeraad ah');
       for (final a in all) {
         final kbps = File(a.asset).lengthSync() * 8 / a.duration.inMilliseconds;
-        if (a.duration.inMilliseconds < 800 || kbps < 12 || kbps > 80) fail('${a.fileName}: ${a.duration}, $kbps kbps');
+        if (a.duration.inMilliseconds < 800 || kbps < 4 || kbps > 80) fail('${a.fileName}: ${a.duration}, $kbps kbps');
       }
     });
 

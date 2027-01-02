@@ -52,6 +52,11 @@ android {
             signingConfig = signingConfigs.getByName("release")
         }
     }
+
+    // .so-yada APK-ga ku cadaadi (34 MB -> 16 MB); rakibidda ayaa kala furta.
+    packaging {
+        jniLibs.useLegacyPackaging = true
+    }
 }
 
 kotlin {

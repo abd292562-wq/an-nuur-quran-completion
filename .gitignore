@@ -36,6 +36,7 @@ migrate_working_dir/
 # Codka (373 MB): tool/build_audio.py ayaa sameeya, eeg README.
 /assets/audio/ayahs/
 /surah/
+/opus/
 /coverage/
 
 # Symbolication related

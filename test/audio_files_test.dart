@@ -26,7 +26,7 @@ void main() {
     await files.ensure(a);
     expect(all.map((f) => f.path).toSet(), {files.local(a)!.path});
     expect(all.first.readAsBytesSync(), FakeAssets.audio(a.asset));
-    expect(assets.requests, ['001002.m4a']);
+    expect(assets.requests, ['001002.ogg']);
   });
 
   test('Koobi dhexda ku go\'ay lama isticmaalo', () async {
@@ -61,15 +61,16 @@ void main() {
     expect([for (var a = 1; a <= 5; a++) files.local(catalog.audio(1, a)) != null], [false, false, false, true, true]);
   });
 
-  test('Cusboonaysiinta 1.0.x: wixii la soo dejiyay way baxaan, casharkiina wuu hadhaa', () async {
+  test('Cusboonaysiinta 1.0.x iyo 1.1.x: wixii la soo dejiyay way baxaan, casharkiina wuu hadhaa', () async {
     SharedPreferences.setMockInitialValues({'downloads': '[]', 'playback_session': '{}', 'last_reciter': 'ayman_sowaid', 'last_surah': 1});
     final prefs = await SharedPreferences.getInstance();
     final root = files.cache.parent;
     final old = File('${root.path}/downloads/ayman_sowaid/001002.mp3')..createSync(recursive: true);
     final cached = File('${root.path}/audio/husary_mujawwad/001002.mp3')..createSync(recursive: true);
+    final aac = File('${root.path}/ayahs/001002.m4a')..createSync(recursive: true); // 1.1.x
     await files.ensure(catalog.audio(1, 2));
     await removeOldVersionData(prefs, support: root, cache: root);
-    expect((old.existsSync(), cached.existsSync()), (false, false));
+    expect((old.existsSync(), cached.existsSync(), aac.existsSync()), (false, false, false));
     expect(prefs.getKeys(), {'last_surah'});
     expect(files.local(catalog.audio(1, 2)), isNotNull);
     await removeOldVersionData(prefs, support: root, cache: root); // mar labaad: waxba

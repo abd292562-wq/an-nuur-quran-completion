@@ -27,7 +27,7 @@ Future<void> main() async {
     AyahCatalog.load(),
     SystemMediaControls.create(),
   ).wait;
-  final files = AudioFiles(cache: Directory('${cache.path}/ayahs'));
+  final files = AudioFiles(cache: Directory('${cache.path}/aayado'));
   removeOldVersionData(prefs, support: support, cache: cache).ignore();
   runApp(
     ProviderScope(

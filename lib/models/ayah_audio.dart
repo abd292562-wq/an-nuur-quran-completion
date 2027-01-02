@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart' show TargetPlatform, defaultTargetPlatform;
+
 import '../data/surahs.dart';
 
 /// Codka hal aayad (dukumentiga §11); eeg `AyahCatalog`.
@@ -10,8 +12,9 @@ class AyahAudio {
   final int ayah;
   final Duration duration;
 
-  /// "002255.m4a" = Al-Baqara, aayadda 255.
-  String get fileName => '${'$surah'.padLeft(3, '0')}${'$ayah'.padLeft(3, '0')}.m4a';
+  /// "002255.ogg" = Al-Baqara, aayadda 255. iPhone-ku Opus-ka .ogg ma furo.
+  String get fileName =>
+      '${'$surah'.padLeft(3, '0')}${'$ayah'.padLeft(3, '0')}.${defaultTargetPlatform == TargetPlatform.iOS ? 'm4a' : 'ogg'}';
 
   String get asset => 'assets/audio/ayahs/$fileName';
 }

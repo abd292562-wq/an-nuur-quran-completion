@@ -53,7 +53,7 @@ jobs:
         run: |
           sudo apt-get update -q && sudo apt-get install -yq ffmpeg fdkaac
           tool/fetch_audio.sh surah
-          python3 tool/build_audio.py surah
+          python3 tool/build_audio.py surah --iphone
           rm -r surah
       - name: Codku ma dhan yahay?
         run: |

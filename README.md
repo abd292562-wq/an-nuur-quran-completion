@@ -23,7 +23,7 @@ lib/
   state/     casharka, meesha dhageysigu marayo
   screens/   home, ayah, repeat, player
   widgets/   qaybaha la wadaago
-assets/      codka (audio/ayahs, 373 MB), dhererkiisa, qoraalka iyo farta Qur'aanka, laysinnada
+assets/      codka (audio/ayahs, 152 MB), dhererkiisa, qoraalka iyo farta Qur'aanka, laysinnada
 tool/        build_audio.py: 114 suuradood -> 6236 aayadood (ayah_times.json)
 brand/       astaanta (SVG) iyo icon.mjs oo dhammaan cabbirrada sameeya
 docs/        xaqiijinta xogta iyo codka, sawirrada
@@ -32,7 +32,7 @@ docs/        xaqiijinta xogta iyo codka, sawirrada
 ### Sida dhageysigu u shaqeeyo
 
 - **Tirinta:** `PlaySequence` waa liis dhageysi ah (0, 1, 2 ...). Jeerka, aayadda iyo wareegga lambarkaas oo keliya ayaa laga xisaabiyaa, markaa hakad ama buffering tirada ma khaldi karaan.
-- **Codka:** aayad kasta waa fayl `assets/audio/ayahs/SSSAAA.m4a` ah. Android asset-ku fayl ma aha, markaa aayadda la dhageysanayo iyo 5-ta xigta waxaa loo koobiyeeyaa kayd ku meelgaar ah (ugu badnaan 100 MB), halkaas ayaana laga ciyaaraa. 100 jeer oo la dhageysto hal koobi ayaa ku filan.
+- **Codka:** aayad kasta waa fayl `assets/audio/ayahs/SSSAAA.ogg` ah (Opus; iPhone-ka `.m4a`, AAC). Android asset-ku fayl ma aha, markaa aayadda la dhageysanayo iyo 5-ta xigta waxaa loo koobiyeeyaa kayd ku meelgaar ah (ugu badnaan 100 MB), halkaas ayaana laga ciyaaraa. 100 jeer oo la dhageysto hal koobi ayaa ku filan.
 - **Cusboonaysiinta 1.0.x:** faylashii hore ee la soo dejiyay way tirtirmaan (`state/old_version.dart`); casharkii u dambeeyay wuu hadhaa.
 - **Kaydinta:** SharedPreferences (casharka, meesha la marayo). Dukumentigu SQLite/Hive ayuu soo jeediyay; xogtani waa yar tahay oo raadin uma baahna.
 
@@ -49,26 +49,32 @@ flutter test
 ```
 
 ```bash
-flutter build apk --release
+flutter build apk --release --target-platform android-arm,android-arm64 --split-debug-info=build/symbols
 ```
 
 ## Codka dib u samee
 
-Codku git kuma jiro (373 MB, oo repo-gu waa furan yahay). App-ku isaga la'aantiis ma dhismo, markaa marka hore samee. `ffmpeg` iyo `fdkaac` ayuu u baahan yahay, iyo 2.4 GB oo la soo dejiyo.
+Codku git kuma jiro (repo-gu waa furan yahay). App-ku isaga la'aantiis ma dhismo, markaa marka hore samee. `ffmpeg` iyo libopus 1.6 ayuu u baahan yahay, iyo 2.4 GB oo la soo dejiyo.
 
 ```bash
 tool/fetch_audio.sh surah
 ```
 
 ```bash
-python3 tool/build_audio.py surah
+git clone --depth 1 -b v1.6.1 https://github.com/xiph/opus && cmake -S opus -B opus/b -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON && cmake --build opus/b
 ```
+
+```bash
+OPUS_LIB="$PWD/opus/b/libopus.so.0" python3 tool/build_audio.py surah
+```
+
+iPhone-ka: `python3 tool/build_audio.py surah --iphone` (`fdkaac` ayuu u baahan yahay, opus maya). Galku hal nooc oo keliya ayuu hayaa.
 
 Amarka hore wuxuu hubiyaa in faylasha websiteku ay yihiin kuwii la kala gooyay (`tool/source.sha256`).
 
 `tool/ayah_times.json` waxay u shaqaysaa faylasha <https://surahquran.com/mp3/Al-Hussary/> oo keliya. Duubis kale xuduudo cusub ayay u baahan tahay: eeg `docs/XAQIIJINTA_CODKA.md`.
 
-Haddii codka la beddelo app hore loo rakibay, `ayahs` ee `lib/main.dart` magac cusub sii, si koobiyadii hore aan loo isticmaalin.
+Haddii codka la beddelo app hore loo rakibay, `aayado` ee `lib/main.dart` magac cusub sii, si koobiyadii hore aan loo isticmaalin.
 
 ## iPhone
 
@@ -83,7 +89,7 @@ Codka marka hore Linux ayaa lagu sameeyaa, kadibna waa la kaydiyaa: mar labaad d
 
 ## Dukaannada
 
-App-ku waa ku dhawaad 410 MB. APK-ga tooska ah wuu u shaqeeyaa. Google Play waxay u baahan tahay in codka la geliyo *Play Asset Delivery* (install-time), sababtoo ah qaybta aasaasiga ah waxaa loo oggol yahay 200 MB. App Store cabbirkan waa aqbalaa (xadku waa 4 GB).
+Android-ku waa ku dhawaad 171 MB, markaa xadka 200 MB ee Google Play wuu ka hooseeyaa. iPhone-ku waa ku dhawaad 400 MB (xadka App Store waa 4 GB).
 
 ## Saxiixa
 

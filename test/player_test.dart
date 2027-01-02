@@ -77,7 +77,7 @@ void main() {
     expect(state().playing, isFalse);
     expect(media.last, isNull, reason: 'ogeysiiska waa la saaray');
     // Aayad kasta hal mar ayaa app-ka laga soo bixiyay.
-    expect([...assets.requests]..sort(), ['001002.m4a', '001003.m4a', '001004.m4a']);
+    expect([...assets.requests]..sort(), ['001002.ogg', '001003.ogg', '001004.ogg']);
   });
 
   test('T7: aayad kasta 100 jeer', () async {
@@ -139,7 +139,7 @@ void main() {
   test('T14: codku waa Al-Xusari iyo aayadda la doortay', () async {
     await player().start(lesson());
     await until(ready);
-    expect(engine.current, endsWith('/001002.m4a'));
+    expect(engine.current, endsWith('/001002.ogg'));
     expect(media.last!.title, 'Al-Faatiha · Aayadda 2');
     expect(media.last!.artist, Reciter.arabicName);
   });
@@ -156,7 +156,7 @@ void main() {
   });
 
   test('Codka maqan: fariin ayaa la tusaa, lama boodo; ardaygu isagaa gudbi kara', () async {
-    assets.missing.add('001003.m4a');
+    assets.missing.add('001003.ogg');
     await player().start(lesson(ayah: 1, round: 1));
     await until(ready);
     engine.finishFile();
@@ -169,7 +169,7 @@ void main() {
   });
 
   test('Codka maqan: "isku day mar kale" way shaqaysaa marka la helo', () async {
-    assets.missing.add('001002.m4a');
+    assets.missing.add('001002.ogg');
     await player().start(lesson());
     await until(() => state().problem != null);
     assets.missing.clear();

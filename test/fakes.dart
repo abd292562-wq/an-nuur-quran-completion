@@ -140,7 +140,7 @@ AyahCatalog fakeCatalog() {
 }
 
 AudioFiles tempFiles(FakeAssets assets) =>
-    AudioFiles(cache: Directory('${Directory.systemTemp.createTempSync('annuur_test').path}/ayahs'), read: assets.read);
+    AudioFiles(cache: Directory('${Directory.systemTemp.createTempSync('annuur_test').path}/aayado'), read: assets.read);
 
 /// Sug ilaa [test] run noqoto (shaqo async ah oo faylal dhab ah leh).
 Future<void> until(bool Function() test, {String? reason}) async {
@@ -151,7 +151,7 @@ Future<void> until(bool Function() test, {String? reason}) async {
   }
 }
 
-String ayahOf(String path) => RegExp(r'(\d{6})\.m4a$').firstMatch(path)!.group(1)!;
+String ayahOf(String path) => RegExp(r'(\d{6})\.ogg$').firstMatch(path)!.group(1)!;
 
 /// Faylal xusuusta ku jira: tijaabooyinka shaashadda (FakeAsync) kaydka dhabta
 /// ah ma isticmaali karaan.
